@@ -55,3 +55,16 @@ a.pl-card:hover{border-color:var(--acc)}
 .cd-sym .fl{fill:var(--acc)}.cd-sym .t{fill:var(--text);font-weight:700}
 .cd-sym text{fill:var(--text);font-family:system-ui,sans-serif}
 @media(min-width:800px){.cf{grid-template-columns:2fr 1fr 1fr 1fr}}
+/* ===== FLUKE LAB ===== */
+.fl-tabs{display:flex;gap:8px;overflow-x:auto;margin:14px 0 6px;padding-bottom:6px}
+.fl-tabs .chip{white-space:nowrap;flex:0 0 auto}
+.fl-goal{margin:10px 0}
+.fl-lab{display:grid;gap:14px;grid-template-columns:1fr;margin-top:10px}
+.fl-meter svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+.fl-meter g[role=button]{cursor:pointer}
+.fl-meter g[role=button]:focus-visible text,.fl-meter g[role=button]:focus-visible circle{stroke:#d33;stroke-width:2}
+.fl-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;justify-content:center}
+.fl-bench .fld select{width:100%;padding:10px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;font-size:1rem;margin-top:4px}
+.fl-note{color:var(--muted);font-size:.9rem;min-height:1.2em}
+.fl-list{padding-left:20px}
+@media(min-width:800px){.fl-lab{grid-template-columns:340px 1fr}}

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fluke 17B+ Virtual Testing Lab | PCB LAB | K_24 Electrical</title><meta name="description" content="Practice multimeter testing with a simulated Fluke 17B+: resistance, continuity, diode, capacitance and voltage. Simulated readings for learning."><link rel="icon" href="images/logo.png"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pcb.css"></head>
+<body><div id="nav"></div>
+<main class="wrap page"><p class="crumbs"><a href="pcb-lab.html">PCB LAB</a> / Fluke 17B+ Testing Lab</p>
+<h1>Fluke 17B+ Virtual Testing Lab</h1>
+<div class="box warn"><b>Simulation:</b> every reading here is a simulated educational value. This page does not measure real hardware. The meter drawing is illustrative: the dial and button layout of a real Fluke 17B+ differs, so always follow the Fluke manual and your company procedure.</div>
+<div class="fl-tabs" id="ft" role="tablist"></div>
+<section id="fg" class="fl-goal"></section>
+<div class="fl-lab">
+<div class="fl-meter card"><svg id="fm" viewBox="0 0 300 470" role="img" aria-label="Simulated multimeter"></svg><div class="fl-btns" id="fb"></div></div>
+<div class="fl-bench card">
+<h2>Test bench</h2>
+<label class="fld">Component under test<select id="fd"></select></label>
+<label class="fld">Red probe on<select id="fr"></select></label>
+<label class="fld">Black probe on<select id="fk"></select></label>
+<div id="fx" class="fl-note"></div>
+<h2>What is happening</h2>
+<div id="fw" class="box" aria-live="polite"></div>
+</div></div>
+<h2>Meter functions confirmed in the Fluke manual</h2>
+<ul class="fl-list"><li>AC and DC voltage up to 1000 V, and a 400 mV range selected from the mV dial position.</li><li>Resistance, with continuity and capacitance selected by buttons on the resistance position.</li><li>Diode test on its own dial position.</li><li>AC and DC current through the µA, mA and A positions and terminals.</li><li>Frequency and duty cycle, and temperature with a type-K thermocouple (17B+). These are not simulated in this lab.</li></ul>
+<p class="note">Source: Fluke 15B+/17B+/18B+ users manual and the Fluke 17B+ product page. Confirm details against your meter's own manual.</p>
+</main>
+<script src="js/app.js"></script><script src="js/fluke.js"></script></body></html>
