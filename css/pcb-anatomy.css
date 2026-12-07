@@ -1,0 +1,8 @@
+.pa-two,.pa-lab{display:grid;gap:14px;grid-template-columns:1fr;margin:10px 0}
+.pa-two svg,.pa-lab svg{width:100%;height:auto;display:block}
+.ar{cursor:pointer}
+.ar:focus-visible>*{outline:none;stroke:#fb923c!important;stroke-width:3!important}
+.pa-types{display:grid;gap:8px}
+.steps{padding-left:22px;color:var(--muted)}
+.steps li{margin:4px 0}
+@media(min-width:800px){.pa-two,.pa-lab{grid-template-columns:1fr 1fr}.pa-types{grid-template-columns:1fr 1fr}}
