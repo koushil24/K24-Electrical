@@ -36,7 +36,7 @@ function render(L,prev,next,all){
   box.appendChild(why);root.appendChild(box)});
  hd('Revision summary');ls(L.summary);
  if(L.practice&&L.practice.length){hd('Practice problems');L.practice.forEach(function(p){var dt=el('details');dt.appendChild(el('summary','',p.q));dt.appendChild(el('p','note','Answer: '+p.a));root.appendChild(dt)})}
- if(L.related&&L.related.length){hd('Related lessons');var u=el('ul');L.related.forEach(function(id){var x=all.find(function(z){return z.id===id});if(!x)return;var li=el('li'),a=el('a','',x.title);a.href='lesson.html?id='+x.id;li.appendChild(a);u.appendChild(li)});root.appendChild(u)}
+ if(L.related&&L.related.length){hd('Related lessons');var u=el('ul','rel');L.related.forEach(function(id){var x=all.find(function(z){return z.id===id});if(!x)return;var li=el('li'),a=el('a','',x.title);a.href='lesson.html?id='+x.id;li.appendChild(a);u.appendChild(li)});root.appendChild(u)}
  if(L.refs&&L.refs.length){hd('Authoritative references');ls(L.refs);root.appendChild(el('p','note','Confirm any limits, ratings or regulations against the current official standard or manufacturer document.'))}
  var dn=el('button','btn g');dn.type='button';
  function paint(){var on=gd().indexOf(L.id)>-1;dn.textContent=on?'\u2713 Lesson completed':'Mark lesson complete'}

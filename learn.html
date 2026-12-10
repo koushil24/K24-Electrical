@@ -25,7 +25,7 @@ fetch('data/syllabus.json').then(function(r){return r.json()}).then(function(d){
    c.appendChild(el('h3','mod','Module '+(mi+1)+': '+m.title));
    var u=el('ul');
    m.topics.forEach(function(t){var li=el('li');
-    if(t.id){var a=el('a','',t.t+(done.indexOf(t.id)>-1?' \u2713':''));a.href='lesson.html?id='+t.id;li.appendChild(a)}
+    if(t.id){var a=el('a',done.indexOf(t.id)>-1?'done':'',t.t);a.href='lesson.html?id='+t.id;li.appendChild(a)}
     else{li.textContent=t.t;li.className='plan';li.title='Lesson planned'}
     u.appendChild(li)});
    c.appendChild(u)});
