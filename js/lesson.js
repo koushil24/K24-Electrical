@@ -19,6 +19,7 @@ function render(L,prev,next,all){
  hd('Learning objectives');ls(L.objectives);
  hd('Plain-language explanation');L.explain.forEach(function(p){root.appendChild(el('p','',p))});
  if(L.diagrams&&L.diagrams.length){hd('Diagrams and symbols');L.diagrams.forEach(function(k){var g=window.DG&&window.DG[k];if(!g)return;var f=el('div','dg');f.innerHTML=g.svg;root.appendChild(f);root.appendChild(el('p','note',g.caption))})}
+ if(L.sim&&window.K24Sims&&window.K24Sims[L.sim]){hd('Interactive simulation');var sb=el('div','sim');root.appendChild(sb);try{window.K24Sims[L.sim](sb)}catch(e){sb.textContent='The simulation could not start on this device.'}}
  hd('Technical definition');root.appendChild(el('div','box',L.definition));
  hd('Formulas');L.formulas.forEach(function(f){var b=el('div','box');b.appendChild(el('div','formula',f.f));b.appendChild(el('div','note',f.note));root.appendChild(b)});
  hd('Worked example');var ex=el('div','box');ex.appendChild(el('p','',L.example.question));
