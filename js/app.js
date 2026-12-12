@@ -3,7 +3,7 @@ window.k24Stat=function(p){var n=0,pub=0;p.modules.forEach(function(m){m.topics.
 (function(){
 var N=[['index.html','Home'],['learn.html','Learn'],['tools.html','Tools'],['pcb-lab.html','PCB LAB'],['symbols.html','Symbols']];
 var page=location.pathname.split('/').pop()||'index.html';
-if(['components.html','component.html','fluke.html','pcb-anatomy.html'].indexOf(page)>-1)page='pcb-lab.html';
+if(['components.html','component.html','fluke.html','pcb-anatomy.html','pcb-debug.html'].indexOf(page)>-1)page='pcb-lab.html';
 var root=document.documentElement;
 try{var t=localStorage.getItem('k24-theme');if(t)root.setAttribute('data-theme',t)}catch(e){}
 var sy=document.createElement('style');sy.textContent='@media(min-width:800px) and (max-width:1100px){.links a{padding:8px 7px;font-size:.84rem}.sbox{max-width:150px}}';document.head.appendChild(sy);

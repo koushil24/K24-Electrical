@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCB Debugging Workbench | PCB LAB | K_24 Electrical</title><meta name="description" content="Practise PCB fault finding on a realistic simulated board with a bench supply and multimeter. Dead board, blown fuse, shorted rail, reset fault and intermittent fault scenarios."><link rel="icon" href="images/logo.png"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/pcb.css"><link rel="stylesheet" href="css/pcb-debug.css"></head>
+<body><div id="nav"></div>
+<main class="wrap page"><p class="crumbs"><a href="pcb-lab.html">PCB LAB</a> / Debugging Workbench</p>
+<h1>PCB Debugging Workbench</h1>
+<div class="box warn"><b>Simulation:</b> all readings are simulated for learning. The board is a typical illustrative design (12 V in, 5 V and 3.3 V rails, a microcontroller), not a specific product. On real equipment follow company procedures, use only authorised and trained methods, and never probe live mains or switch-mode supply primary circuits.</div>
+<h2 class="pl-h">1. CHOOSE A FAULT</h2>
+<div class="pdb-cards" id="sc"></div>
+<div class="box" id="cmp"></div>
+<h2 class="pl-h">2. FIND THE FAULT</h2>
+<p class="m">Tap test points on the board to place the probes (first tap = red probe, second = black probe), or use the lists. Tap a component to remove or refit it. Switch the supply on and off with the bench supply.</p>
+<div class="pdb-grid"><div class="card pdb-board"><div id="bd"></div><p class="note">Red ring = red probe. White ring = black probe. Tap a part to lift it off the board and tap again to refit it.</p></div>
+<div class="pdb-side">
+<div class="card"><h3>Bench supply (12 V)</h3><div class="pdb-sup"><div class="pdb-lcd"><span id="sv">0.00</span> V</div><div class="pdb-lcd"><span id="si">0.00</span> A</div><div class="pdb-mode" id="sm">OFF</div></div>
+<label class="fld">Current limit<select id="sl"><option value="0.3">0.3 A (safe for fault finding)</option><option value="1">1 A</option><option value="99">No limit</option></select></label>
+<div class="pdb-b"><button class="btn s" id="pw" type="button">Power ON</button><button class="btn s g" id="rf" type="button">Replace fuse F1</button></div></div>
+<div class="card"><h3>Multimeter</h3>
+<label class="fld">Mode<select id="mm"><option value="dcv">DC volts</option><option value="res">Resistance (power OFF)</option><option value="cont">Continuity (power OFF)</option><option value="diode">Diode test (power OFF)</option><option value="scope">Oscilloscope probe</option></select></label>
+<label class="fld">Red probe on<select id="mr"></select></label><label class="fld">Black probe on<select id="mk"></select></label>
+<div class="pdb-meter"><div class="pdb-lcd big" id="md">----</div><div id="mb" class="pdb-beep"></div></div>
+<div class="pdb-b"><button class="btn s" id="mt" type="button">Take reading</button></div><div class="note" id="mn"></div></div>
+<div class="card"><h3>Other actions</h3><div class="pdb-b"><button class="btn s g" id="ai" type="button">Inspect visually</button><button class="btn s g" id="ah" type="button">Thermal view: off</button><button class="btn s g" id="aw" type="button">Wiggle J1: off</button></div></div>
+</div></div>
+<div class="pdb-two"><div class="card"><h3>Measurement log</h3><ol class="steps" id="lg"><li>No actions yet.</li></ol><p class="note">Actions taken: <b id="ac">0</b></p></div>
+<div class="card"><h3>Service data: healthy board</h3><table class="pdb-t"><thead><tr><th>Test point</th><th>Power on</th><th>Power off, to GND</th></tr></thead><tbody id="sd"></tbody></table></div></div>
+<h2 class="pl-h">3. DIAGNOSE</h2>
+<div class="card"><label class="fld">What is the root cause?<select id="dg"></select></label><div class="pdb-b"><button class="btn s" id="ds" type="button">Submit diagnosis</button></div><div id="dr" class="pdb-res" aria-live="polite"></div></div>
+<h2 class="pl-h">THE 20-STEP DIAGNOSTIC METHOD</h2>
+<p class="m">Tick each step as you use it on a real fault. Progress is saved only in this browser.</p>
+<ol class="pdb-steps" id="m20"></ol>
+</main>
+<script src="js/app.js"></script><script src="js/pcb-render.js"></script><script src="js/pcb-debug.js"></script></body></html>
