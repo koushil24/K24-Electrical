@@ -1,0 +1,10 @@
+#bk svg{width:100%;height:auto;display:block}
+.rl-node rect{fill:var(--bg);stroke:var(--line);stroke-width:1.5;transition:stroke .2s,fill .2s}
+.rl-node text{fill:var(--text);font:600 12px sans-serif}
+.rl-node.on rect{stroke:var(--acc);fill:var(--panel);stroke-width:2.4}
+.rl-path{fill:none;stroke:var(--line);stroke-width:2.2}.rl-path.on{stroke:var(--acc);stroke-width:3}
+.rl-dot{fill:#fb923c}
+.rl-checks{display:grid;gap:8px}
+.rl-checks button{text-align:left;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;cursor:pointer;min-height:46px}
+.rl-checks button:hover{border-color:var(--acc)}.rl-checks button.used{opacity:.5;border-left-color:var(--ok)}
+@media(prefers-reduced-motion:reduce){.rl-dot{display:none}}
