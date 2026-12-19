@@ -32,5 +32,5 @@
  .page{padding:0}.card{border:0;padding:0}
  .fs-form input,.fs-form textarea,.fs-form select{border:1px solid #888;background:#fff;color:#000}
  .fs-sheet-h{display:block;border-bottom:2px solid #000;margin-bottom:10px}
- .fs-sheet-h h1{font-size:18pt}.fs-list li{break-inside:avoid;border:1px solid #aaa}
+ .fs-print-title{font-size:18pt;font-weight:700;margin:0}.fs-list li{break-inside:avoid;border:1px solid #aaa}
 }
