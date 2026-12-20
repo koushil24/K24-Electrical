@@ -24,3 +24,5 @@
 .sm-k{display:block;font-size:.72rem;color:var(--muted)}
 .sm-v{font-size:1rem}
 @media(min-width:800px){.sm-panel:not([hidden]) .sm-vis,.sm-panel:not([hidden]) .sm-ctl{display:block}.sm-panel:not([hidden]):has(.sm-vis){display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:start}}
+
+.sm-cv3{width:100%;max-width:720px;height:auto;display:block;margin:0 auto 10px;border:1px solid var(--line);border-radius:12px;background:#0b1424;cursor:grab;touch-action:none}.sm-cv3:active{cursor:grabbing}
