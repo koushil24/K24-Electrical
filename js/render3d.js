@@ -44,7 +44,7 @@ Scene.prototype.render=function(){var g=this.g,W=this.cv.width,H=this.cv.height,
    var dep=0;for(var z=0;z<q.length;z++)dep+=q[z][2];dep/=q.length;if(dep<5)continue;
    var dif=Math.max(0,nc[0]*L[0]+nc[1]*L[1]+nc[2]*L[2]),hx=L[0],hy=L[1],hz=L[2]-1,hl=Math.hypot(hx,hy,hz)||1,sp2=Math.max(0,(nc[0]*hx+nc[1]*hy+nc[2]*hz)/hl),spec=Math.pow(sp2,f.s)*(f.m*.85+.1),env=.5+.5*nc[1],base=f.c;
    if(pt.glow&&f.g>=0){var gl=pt.glow(f.g);if(gl)base=gl}
-   var lum=.24+.78*dif+f.m*.42*(env-.35),fog=Math.max(.55,1-(dep-45)*.004);
+   var lum=.42+.66*dif+f.m*.34*(env-.35),fog=Math.max(.55,1-(dep-45)*.004);
    var r=Math.min(255,base[0]*lum*fog+255*spec),gg=Math.min(255,base[1]*lum*fog+255*spec),b=Math.min(255,base[2]*lum*fog+255*spec*.95);
    list.push({d:dep,p:q.map(proj),c:'rgb('+(r|0)+','+(gg|0)+','+(b|0)+')',part:pt.id});
   }});

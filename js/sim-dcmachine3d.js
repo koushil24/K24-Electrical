@@ -6,7 +6,7 @@ function reduced(){return window.matchMedia&&matchMedia('(prefers-reduced-motion
 function slider(box,label,min,max,step,val,unit,fn,dec){var w=el('label','sm-row'),o=el('output','sm-val'),r=document.createElement('input');r.type='range';r.min=min;r.max=max;r.step=step;r.value=val;function sh(){o.textContent=(+r.value).toFixed(dec||0)+(unit?' '+unit:'')}r.addEventListener('input',function(){sh();fn(+r.value)});w.appendChild(el('span','sm-lab',label));w.appendChild(r);w.appendChild(o);box.appendChild(w);sh();return{get:function(){return +r.value},set:function(v){r.value=v;sh();fn(+r.value)}}}
 function tabs(box,names){var bar=el('div','chips sm-tabs'),ps=[];names.forEach(function(n,i){var b=el('button','chip'+(i?'':' on'),n);b.type='button';var p=el('div','sm-panel');if(i)p.hidden=true;b.onclick=function(){[].forEach.call(bar.children,function(x,j){x.className='chip'+(j===i?' on':'');ps[j].hidden=j!==i});if(window.__dctab)window.__dctab(i)};bar.appendChild(b);ps.push(p)});box.appendChild(bar);ps.forEach(function(p){box.appendChild(p)});return ps}
 function btn(box,t,fn,cls){var b=el('button','btn s '+(cls||'g'),t);b.type='button';b.onclick=fn;box.appendChild(b);return b}
-var PAINT=[46,110,78],PAINT2=[36,88,62],STEEL=[176,184,198],LAM=[138,148,162],COP=[205,118,48],CARB=[30,30,34],BRASS=[206,164,62],SIL=[214,220,230],GREY=[96,106,122],MICA=[72,52,40];
+var PAINT=[46,110,78],PAINT2=[36,88,62],STEEL=[176,184,198],LAM=[138,148,162],COP=[205,118,48],CARB=[30,30,34],BRASS=[206,164,62],SIL=[214,220,230],GREY=[170,180,196],MICA=[72,52,40];
 function build(){var M=R3.Mesh,P=[];
  var yk=M().tube(9.5,8.4,-8,8,72,PAINT,{m:.4,s:28,ic:[60,70,66],ax:5});yk.box(-8.2,8.2,-11.2,-9.4,-8,8,PAINT2,{m:.3});yk.box(-3.6,3.6,9.4,13.2,-3.6,3.6,GREY,{m:.4,s:25});
  [1,-1].forEach(function(sg,i){var y0=sg>0?5.6:-8.4,y1=sg>0?8.4:-5.6;yk.box(-5,5,y0,y1,-2.4,2.4,LAM,{m:.7,s:30});for(var k=-1;k<=1;k+=2)yk.box(-5.6,5.6,sg>0?6.3:-8.2,sg>0?8.2:-6.3,k*3.4-(k>0?0:0)-.0,k*3.4,COP,{m:.5});
@@ -14,7 +14,7 @@ function build(){var M=R3.Mesh,P=[];
   var sh=M().cyl(5.3,-5.2,5.2,36,LAM,{cap:false,inv:true,m:.7,ax:5});sh.f=sh.f.filter(function(f){var a=Math.atan2(f.n[2],f.n[1]);return sg>0?(f.n[1]<0&&Math.abs(f.n[2])<.64):(f.n[1]>0&&Math.abs(f.n[2])<.64)});yk.add(sh);
   yk.box(-4.8,4.8,sg>0?5.25:-5.35,sg>0?5.35:-5.25,-1.6,1.6,sg>0?[220,80,80]:[80,130,235],{m:.2});});
  P.push({id:'yoke',mesh:yk,cut:true,ts:0,te:0,d:[0,0,0]});
- var lid=M().box(-3.8,3.8,13.2,14.1,-3.8,3.8,[110,122,140],{m:.4});[[-3,-3],[3,-3],[-3,3],[3,3]].forEach(function(p){lid.box(p[0]-.4,p[0]+.4,14.1,14.5,p[1]-.4,p[1]+.4,SIL,{m:.8})});P.push({id:'lid',mesh:lid,ts:0,te:.12,d:[0,10,0]});
+ var lid=M().box(-3.8,3.8,13.2,14.1,-3.8,3.8,[198,206,220],{m:.4});[[-3,-3],[3,-3],[-3,3],[3,3]].forEach(function(p){lid.box(p[0]-.4,p[0]+.4,14.1,14.5,p[1]-.4,p[1]+.4,SIL,{m:.8})});P.push({id:'lid',mesh:lid,ts:0,te:.12,d:[0,10,0]});
  var de=M().cyl(9.5,-8.8,-8,72,PAINT2,{m:.4,s:28}).tube(3.1,1.45,-10.6,-8.8,40,PAINT,{m:.4,s:28}).tube(2.6,1.38,-10.1,-8.9,32,SIL,{m:.9,s:50});P.push({id:'de',mesh:de,cut:true,ts:.44,te:.58,d:[-9,0,0]});
  var ce=M().tube(9.5,9.0,8,11.4,56,PAINT2,{m:.4,s:28,ax:2}).cyl(9.5,11.4,12.2,72,PAINT2,{m:.4,s:28}).tube(3.1,1.45,12.2,14,40,PAINT,{m:.4,s:28}).tube(2.6,1.38,12.3,13.3,32,SIL,{m:.9,s:50});
  for(var w=0;w<10;w++)ce.add(M().box(8.6,10.8,8.9,9.7,-.6,.6,[14,18,24],{m:0}).rotX(2*Math.PI*w/10+.15));
